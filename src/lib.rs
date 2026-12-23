@@ -1,11 +1,4 @@
-use wasm_bindgen::prelude::*;
+mod fractal;
+mod math;
 
-#[wasm_bindgen]
-extern "C" {
-    pub fn alert(s: &str);
-}
-
-#[wasm_bindgen]
-pub fn greet(name: &str) {
-    alert(&format!("Hello, {}!", name));
-}
+pub mod renderer;
