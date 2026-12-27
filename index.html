@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <script type="module" src="index.js"></script>
+
     <link rel="stylesheet" type="text/css" href="index.css">
 
     <title>Fractal</title>
@@ -20,11 +21,11 @@
         <div class="config-row">
             <div class="input-field">
                 <p>Start:</p>
-                <input type="number" />
+                <input id="real-start-input" type="number" />
             </div>
             <div class="input-field">
                 <p>End:</p>
-                <input type="number" />
+                <input id="real-end-input" type="number" />
             </div>
         </div>
 
@@ -33,11 +34,11 @@
         <div class="config-row">
             <div class="input-field">
                 <p>Start:</p>
-                <input type="number" />
+                <input id="imaginary-start-input" type="number" />
             </div>
             <div class="input-field">
                 <p>End:</p>
-                <input type="number" />
+                <input id="imaginary-end-input" type="number" />
             </div>
         </div>
 
@@ -46,11 +47,11 @@
         <div class="config-row">
             <div class="input-field">
                 <p>Width:</p>
-                <input type="number" />
+                <input id="resolution-width-input" type="number" />
             </div>
             <div class="input-field">
                 <p>Height:</p>
-                <input type="number" />
+                <input id="resolution-height-input" type="number" />
             </div>
         </div>
 
@@ -58,15 +59,17 @@
 
         <div class="input-field">
             <p>Max iterations:</p>
-            <input type="number" />
+            <input id="max-iterations-input" type="number" />
         </div>
 
         <div class="input-field">
             <p>Color:</p>
-            <input type="number" />
+            <input id="color-input" type="text" />
         </div>
 
-        <button>Reset</button>
+        <p class="config-label"></p>
+
+        <button id="reset-button">Reset</button>
     </div>
 </body>
 

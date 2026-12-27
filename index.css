@@ -63,6 +63,10 @@ body {
     font-size: 100%;
 }
 
+#color-input {
+    width: 50%;
+}
+
 .config-label {
     text-align: center;
     margin: 0 auto;
