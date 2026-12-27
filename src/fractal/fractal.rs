@@ -17,7 +17,7 @@ impl Fractal {
         Self { buffer: vec![] }
     }
 
-    pub fn generate(&mut self, params: FractalParams) {
+    pub fn generate(&mut self, params: &FractalParams) {
         self.buffer
             .reserve(params.resolution.x * params.resolution.y * 4);
 
