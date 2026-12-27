@@ -1,7 +1,7 @@
 import init, { Renderer } from "./pkg/wasm.js";
 
 var canvas = document.getElementById("fractal-canvas");
-var canvas_context = canvas.getContext('2d');
+var canvas_context = canvas.getContext("2d");
 
 function rerender_canvas(wasm, renderer) {
     const buffer = renderer.render();

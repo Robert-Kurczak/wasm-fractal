@@ -10,8 +10,64 @@
 </head>
 
 <body>
-    <canvas id="fractal-canvas"></canvas>
-    <div id="configurator"></div>
+    <div id="canvas-container">
+        <canvas id="fractal-canvas"></canvas>
+    </div>
+
+    <div id="configurator">
+        <p class="config-label">Real</p>
+
+        <div class="config-row">
+            <div class="input-field">
+                <p>Start:</p>
+                <input type="number" />
+            </div>
+            <div class="input-field">
+                <p>End:</p>
+                <input type="number" />
+            </div>
+        </div>
+
+        <p class="config-label">Imaginary</p>
+
+        <div class="config-row">
+            <div class="input-field">
+                <p>Start:</p>
+                <input type="number" />
+            </div>
+            <div class="input-field">
+                <p>End:</p>
+                <input type="number" />
+            </div>
+        </div>
+
+        <p class="config-label">Resolution</p>
+
+        <div class="config-row">
+            <div class="input-field">
+                <p>Width:</p>
+                <input type="number" />
+            </div>
+            <div class="input-field">
+                <p>Height:</p>
+                <input type="number" />
+            </div>
+        </div>
+
+        <p class="config-label">Other</p>
+
+        <div class="input-field">
+            <p>Max iterations:</p>
+            <input type="number" />
+        </div>
+
+        <div class="input-field">
+            <p>Color:</p>
+            <input type="number" />
+        </div>
+
+        <button>Reset</button>
+    </div>
 </body>
 
 </html>
