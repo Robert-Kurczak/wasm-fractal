@@ -21,7 +21,8 @@ body {
 }
 
 #fractal-canvas {
-    height: 90vh;
+    max-height: 90vh;
+    max-width: 90%;
     box-shadow: 0px 0px 15px 2px black;
 }
 

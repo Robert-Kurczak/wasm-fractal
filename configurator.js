@@ -1,6 +1,10 @@
 export class Configurator {
-    constructor(renderer) {
+    constructor(wasmHandle, renderer) {
+        this.wasmHandle = wasmHandle;
         this.renderer = renderer;
+
+        this.fractalCanvas = document.getElementById("fractal-canvas");
+        this.fractalCanvasContext = this.fractalCanvas.getContext("2d")
 
         this.realStartInput = document.getElementById("real-start-input");
         this.realEndInput = document.getElementById("real-end-input");
@@ -11,6 +15,34 @@ export class Configurator {
         this.maxIterationsInput = document.getElementById("max-iterations-input");
         this.colorInput = document.getElementById("color-input");
         this.resetButton = document.getElementById("reset-button");
+    }
+
+    init() {
+        this.attachHandlers();
+
+        this.updateAll();
+        this.rerenderCanvas();
+    }
+
+    rerenderCanvas() {
+        const buffer = this.renderer.render();
+
+        const widthPx = this.renderer.get_resolution_width();
+        const heightPx = this.renderer.get_resolution_height();
+        const color_channels = 4;
+
+        this.fractalCanvas.width = widthPx;
+        this.fractalCanvas.height = heightPx;
+
+        const pixels = new Uint8ClampedArray(
+            this.wasmHandle.memory.buffer,
+            buffer,
+            widthPx * heightPx * color_channels
+        );
+
+        const imageData = new ImageData(pixels, widthPx, heightPx);
+
+        this.fractalCanvasContext.putImageData(imageData, 0, 0);
     }
 
     updateRealStart() {
@@ -54,6 +86,132 @@ export class Configurator {
         this.updateResolutionHeight();
         this.updateMaxIterations();
         this.updateColor();
+    }
+
+    handleRealStartUpdate(event) {
+        const value = parseFloat(event.target.value);
+
+        this.renderer.set_real_start(value);
+        this.updateRealStart();
+
+        this.rerenderCanvas();
+    }
+
+    handleRealEndUpdate(event) {
+        const value = parseFloat(event.target.value);
+
+        this.renderer.set_real_end(value);
+        this.updateRealEnd();
+
+        this.rerenderCanvas();
+    }
+
+    handleImaginaryStartUpdate(event) {
+        const value = parseFloat(event.target.value);
+
+        this.renderer.set_imaginary_start(value);
+        this.updateImaginaryStart();
+
+        this.rerenderCanvas();
+    }
+
+    handleImaginaryEndUpdate(event) {
+        const value = parseFloat(event.target.value);
+
+        this.renderer.set_imaginary_end(value);
+        this.updateImaginaryEnd();
+
+        this.rerenderCanvas();
+    }
+
+    handleResolutionWidthUpdate(event) {
+        const value = parseInt(event.target.value);
+
+        this.renderer.set_resolution_width(value);
+        this.updateResolutionWidth();
+
+        this.rerenderCanvas();
+    }
+
+    handleResolutionHeightUpdate(event) {
+        const value = parseInt(event.target.value);
+
+        this.renderer.set_resolution_height(value);
+        this.updateResolutionHeight();
+
+        this.rerenderCanvas();
+    }
+
+    handleMaxIterationsUpdate(event) {
+        const value = parseInt(event.target.value);
+
+        this.renderer.set_max_iterations(value);
+        this.updateMaxIterations();
+
+        this.rerenderCanvas();
+    }
+
+    handleColorInput(event) {
+        const value = event.target.value;
+
+        this.renderer.set_color_rgb(value);
+        this.updateColor();
+
+        this.rerenderCanvas();
+    }
+
+    handleResetClicked() {
+        this.renderer.reset_params();
+
+        this.updateAll();
+        this.rerenderCanvas();
+    }
+
+    attachHandlers() {
+        this.realStartInput.addEventListener(
+            "change",
+            (event) => { this.handleRealStartUpdate(event); }
+        );
+
+        this.realEndInput.addEventListener(
+            "change",
+            (event) => { this.handleRealEndUpdate(event); }
+        );
+
+        this.imaginaryStartInput.addEventListener(
+            "change",
+            (event) => { this.handleImaginaryStartUpdate(event); }
+        );
+
+        this.imaginaryEndInput.addEventListener(
+            "change",
+            (event) => { this.handleImaginaryEndUpdate(event); }
+        );
+
+        this.resolutionWidthInput.addEventListener(
+            "change",
+            (event) => { this.handleResolutionWidthUpdate(event); }
+        );
+
+        this.resolutionHeightInput.addEventListener(
+            "change",
+            (event) => { this.handleResolutionHeightUpdate(event); }
+        );
+
+        this.maxIterationsInput.addEventListener(
+            "change",
+            (event) => { this.handleMaxIterationsUpdate(event); }
+        );
+
+        this.colorInput.addEventListener(
+            "change",
+            (event) => { this.handleColorInput(event); }
+        );
+
+        this.resetButton.addEventListener(
+            "click",
+            () => { this.handleResetClicked(); }
+        );
     }
 };
 
