@@ -6,6 +6,9 @@ export class Configurator {
         this.fractalCanvas = document.getElementById("fractal-canvas");
         this.fractalCanvasContext = this.fractalCanvas.getContext("2d")
 
+        this.renderTimeDisplay = document.getElementById("render-time-display");
+        this.fpsDisplay = document.getElementById("fps-display");
+
         this.realStartInput = document.getElementById("real-start-input");
         this.realEndInput = document.getElementById("real-end-input");
         this.imaginaryStartInput = document.getElementById("imaginary-start-input");
@@ -25,7 +28,9 @@ export class Configurator {
     }
 
     rerenderCanvas() {
+        const startTime = performance.now()
         const buffer = this.renderer.render();
+        const endTime = performance.now()
 
         const widthPx = this.renderer.get_resolution_width();
         const heightPx = this.renderer.get_resolution_height();
@@ -43,6 +48,8 @@ export class Configurator {
         const imageData = new ImageData(pixels, widthPx, heightPx);
 
         this.fractalCanvasContext.putImageData(imageData, 0, 0);
+
+        this.updateDisplays(endTime - startTime);
     }
 
     updateRealStart() {
@@ -86,6 +93,11 @@ export class Configurator {
         this.updateResolutionHeight();
         this.updateMaxIterations();
         this.updateColor();
+    }
+
+    updateDisplays(renderMillis) {
+        this.renderTimeDisplay.innerText = "Render time: " + renderMillis + " ms";
+        this.fpsDisplay.innerText = "FPS: " + Math.floor(1000 / renderMillis);
     }
 
     handleRealStartUpdate(event) {

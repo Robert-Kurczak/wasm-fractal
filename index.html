@@ -15,61 +15,68 @@
         <canvas id="fractal-canvas"></canvas>
     </div>
 
-    <div id="configurator">
-        <p class="config-label">Real</p>
-
-        <div class="config-row">
-            <div class="input-field">
-                <p>Start:</p>
-                <input id="real-start-input" type="number" />
-            </div>
-            <div class="input-field">
-                <p>End:</p>
-                <input id="real-end-input" type="number" />
-            </div>
+    <div id="panels-container">
+        <div id="time-display-container">
+            <p id="render-time-display"></p>
+            <p id="fps-display"></p>
         </div>
 
-        <p class="config-label">Imaginary</p>
+        <div id="configurator">
+            <p class="config-label">Real</p>
 
-        <div class="config-row">
-            <div class="input-field">
-                <p>Start:</p>
-                <input id="imaginary-start-input" type="number" />
+            <div class="config-row">
+                <div class="input-field">
+                    <p>Start:</p>
+                    <input id="real-start-input" type="number" />
+                </div>
+                <div class="input-field">
+                    <p>End:</p>
+                    <input id="real-end-input" type="number" />
+                </div>
             </div>
-            <div class="input-field">
-                <p>End:</p>
-                <input id="imaginary-end-input" type="number" />
+
+            <p class="config-label">Imaginary</p>
+
+            <div class="config-row">
+                <div class="input-field">
+                    <p>Start:</p>
+                    <input id="imaginary-start-input" type="number" />
+                </div>
+                <div class="input-field">
+                    <p>End:</p>
+                    <input id="imaginary-end-input" type="number" />
+                </div>
             </div>
-        </div>
 
-        <p class="config-label">Resolution</p>
+            <p class="config-label">Resolution</p>
 
-        <div class="config-row">
-            <div class="input-field">
-                <p>Width:</p>
-                <input id="resolution-width-input" type="number" />
+            <div class="config-row">
+                <div class="input-field">
+                    <p>Width:</p>
+                    <input id="resolution-width-input" type="number" />
+                </div>
+                <div class="input-field">
+                    <p>Height:</p>
+                    <input id="resolution-height-input" type="number" />
+                </div>
             </div>
+
+            <p class="config-label">Other</p>
+
             <div class="input-field">
-                <p>Height:</p>
-                <input id="resolution-height-input" type="number" />
+                <p>Max iterations:</p>
+                <input id="max-iterations-input" type="number" />
             </div>
+
+            <div class="input-field">
+                <p>Color:</p>
+                <input id="color-input" type="text" />
+            </div>
+
+            <p class="config-label"></p>
+
+            <button id="reset-button">Reset</button>
         </div>
-
-        <p class="config-label">Other</p>
-
-        <div class="input-field">
-            <p>Max iterations:</p>
-            <input id="max-iterations-input" type="number" />
-        </div>
-
-        <div class="input-field">
-            <p>Color:</p>
-            <input id="color-input" type="text" />
-        </div>
-
-        <p class="config-label"></p>
-
-        <button id="reset-button">Reset</button>
     </div>
 </body>
 

@@ -27,7 +27,8 @@ body {
     image-rendering: pixelated;
 }
 
-#configurator {
+#configurator,
+#time-display-container {
     display: flex;
     flex-direction: column;
     gap: 1em;
@@ -92,6 +93,15 @@ body {
 
 #configurator>button:hover {
     background-color: #141414;
+}
+
+#time-display-container {
+    width: 100%;
+    gap: 0;
+}
+
+#time-display-container>p {
+    margin-left: 1em;
 }
 
 .input-field>input[type="number"]::-webkit-inner-spin-button,

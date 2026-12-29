@@ -15,7 +15,7 @@ const DEFAULT_PARAMS: FractalParams = FractalParams {
         max_imaginary: 1.12,
     },
     resolution: Vector2::<usize> { x: 1024, y: 1024 },
-    max_iterations: 1000,
+    max_iterations: 100,
     color_rgb: [150, 20, 255],
 };
 
